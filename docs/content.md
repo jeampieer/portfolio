@@ -45,7 +45,7 @@ Agregar una entrada a `projects` en `src/features/portfolio/data/portfolio.ts`. 
 
 Cada entrada genera su ficha en ambos idiomas, incluidos título y metadatos. Las capturas se presentan en la página de detalle si existen. `artwork: "orbital-signal"` habilita la composición conceptual CSS exclusiva de ese caso; no es una captura de un sistema externo. Omitir `artwork` en los demás casos y usar la galería solo para imágenes verificadas que el usuario autorice publicar.
 
-Orbital Signal está temporalmente oculto del inicio mediante `showInArchive: false` en su entrada de `portfolio.ts`; el archivo de proyectos muestra GM Social, IPERC Antapaccay y MFA. Para volver a mostrarlo, quitar ese campo o cambiarlo a `true`. Su detalle sigue disponible en `/es/projects/orbital-signal` y `/en/projects/orbital-signal`. La opción controla presentación, no privacidad ni disponibilidad de la ruta.
+Orbital Signal está temporalmente oculto del inicio mediante `showInArchive: false` en su entrada de `portfolio.ts`; el archivo de proyectos muestra Plenaris, GM Social, IPERC Antapaccay y MFA. Para volver a mostrarlo, quitar ese campo o cambiarlo a `true`. Su detalle sigue disponible en `/es/projects/orbital-signal` y `/en/projects/orbital-signal`. La opción controla presentación, no privacidad ni disponibilidad de la ruta.
 
 La sección de inicio presenta una card por vista en un carrusel. El orden y la disponibilidad siguen dependiendo de `archiveProjects` y `showInArchive`, sin filtros adicionales ni duplicación de contenido. Los controles, mensajes de posición y etiquetas del carrusel se editan en `dictionary.projects.carousel` en ES/EN. El total y el título anunciado se calculan a partir de los proyectos publicados; no se mantienen contadores manuales. El contenido completo, incluido el aporte y las atribuciones, permanece en las cards y en el HTML sin JavaScript.
 
@@ -74,6 +74,14 @@ La aceptación integral con Flutter, instrumentos oficiales e infraestructura pr
 El contenido distingue las capacidades de la API de las acciones conectadas en la web: el panel consulta documentos, participantes y firmas, administra catálogos y ofrece cierre, cancelación y exportación. No crea ni firma documentos IPERC/PETAR. El control de tareas sí permite editar tableros, tareas y personal. Los exportadores PETAR inspeccionados cubren altura e izaje; no se generalizan a todos los catálogos. El [registro de evidencia](iperc-verification.md) conserva fuentes y límites.
 
 La portada y la galería reúnen tres capturas reales de la interfaz de control de tareas, con datos sintéticos y respuestas de API simuladas en una copia local aislada. No son datos persistidos ni prueba de integración con el backend. Los PNG originales 1920×1080 viven en `public/images/projects/iperc-antapaccay/`; títulos, alternativas y captions ES/EN en `data/iperc-gallery.ts`, y metadatos en [el manifiesto de captura](previews/iperc-captures.json). Conservar el aviso de simulación en portada, galería y visor. No se incluyen dashboards de presentación ni documentos operativos. El portafolio no depende de los servicios de IPERC.
+
+### Producto propio Plenaris
+
+`plenaris` presenta Plenaris, el SaaS multicentro para centros de terapia que el propietario cofundó y desarrolla solo, con agentes de IA (Claude Code y Codex). El propietario autorizó mostrarlo en el portafolio. Es el primer caso del archivo porque es un producto propio en producción. Usa `number: "05"` para no renumerar los demás casos, `year: "2026"` y el rótulo «SAAS PROPIO · EN PRODUCCIÓN». «Visitar proyecto» enlaza a https://plenaris.pe, el sitio público; los repositorios son privados y no se enlazan.
+
+El aporte y la participación dicen que el propietario es cofundador y único desarrollador. La cofundadora aparece como terapeuta que dirige el centro donde nació la plataforma, sin nombre. Siguiendo las reglas de plenaris-site, se dice «terapeuta», no «terapeuta ocupacional». Las fechas de producción (5 de diciembre de 2026) y del paso a multicentro (15 de diciembre) salen del acta F9 de plenaris-api. Las cifras de pruebas son conteos estáticos («más de mil» en backend) y no se publican métricas de uso: por ahora la plataforma la usa un centro.
+
+La portada y la galería usan cuatro WebP del centro de demostración con datos ficticios, copiados sin cambios de `plenaris-site/public/images/screens/` y ya publicados en plenaris.pe. Viven en `public/images/projects/plenaris/`; sus textos ES/EN, en `data/plenaris-gallery.ts`. El [registro de evidencia](plenaris-verification.md) relaciona cada afirmación con su fuente y el [manifiesto](previews/plenaris-captures.json) conserva dimensiones y huellas. Para cambiar las capturas, regenerarlas en plenaris-site con su procedimiento (nunca desde el centro en producción) y actualizar dimensiones, huellas y textos aquí.
 
 ## Experiencias y comunidad
 
@@ -116,7 +124,7 @@ Revisar los textos propuestos, completar los datos públicos, verificar todas la
 
 ## Navegación y orden
 
-Los destinos se editan en `data/navigation.ts` con etiquetas `dictionary.nav` ES/EN. Educación y Contacto están en la navegación principal; Experiencias y Labs en Más. El menú compacto, activo por debajo de 1280px, contiene todos los destinos y el CV. Hero y Contacto también ofrecen el archivo configurado. El archivo muestra GM Social antes de MFA, sin filtros ni bloque de proyectos futuros; Orbital Signal conserva su visibilidad configurada y las rutas directas.
+Los destinos se editan en `data/navigation.ts` con etiquetas `dictionary.nav` ES/EN. Educación y Contacto están en la navegación principal; Experiencias y Labs en Más. El menú compacto, activo por debajo de 1280px, contiene todos los destinos y el CV. Hero y Contacto también ofrecen el archivo configurado. El archivo muestra Plenaris primero y GM Social antes de MFA, sin filtros ni bloque de proyectos futuros; Orbital Signal conserva su visibilidad configurada y las rutas directas.
 
 ## Aporte, índice y visor
 

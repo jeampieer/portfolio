@@ -38,6 +38,12 @@ Las versiones exactas están en [`package-lock.json`](package-lock.json). Las te
 
 ## Casos de estudio
 
+### Plenaris — Software para centros de terapia
+
+Cofundé Plenaris y soy su único desarrollador. Es un SaaS multicentro para centros de terapia: pacientes, historias y documentos clínicos con borradores e informes en PDF, agenda con Google Calendar y finanzas. Lo construí con agentes de IA (Claude Code y Codex), guiados por reglas versionadas, documentación de arquitectura y pruebas automáticas, y está en producción desde diciembre de 2026.
+
+La API usa Django REST Framework y PostgreSQL con seguridad a nivel de fila; la web, Next.js, React y TypeScript. Cuatro capturas del centro de demostración con datos ficticios, las mismas del sitio [plenaris.pe](https://plenaris.pe), acompañan el caso. Las fuentes y límites están en [`docs/plenaris-verification.md`](docs/plenaris-verification.md).
+
 ### GM Social — Gestión de estudios y trabajo de campo
 
 Desarrollé la API y el backoffice web de una plataforma para configurar estudios sociales, coordinar asignaciones y supervisar información recibida de campo. El backend utiliza Django REST Framework y PostgreSQL; la web, Next.js, React, TypeScript, Ant Design y TanStack Query.

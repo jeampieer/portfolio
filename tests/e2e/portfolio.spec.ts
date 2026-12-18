@@ -122,7 +122,7 @@ test("every document starts dark despite saved or system preferences and allows 
         .first()
         .getByRole("link", { name: "Explorar proyecto", exact: true })
         .click();
-    await expect(page).toHaveURL(/\/es\/projects\/plataforma-encuestas-gm$/);
+    await expect(page).toHaveURL(/\/es\/projects\/plenaris$/);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -143,15 +143,16 @@ test("every document starts dark despite saved or system preferences and allows 
 test("archive order, direct detail and language switch preserve the project", async ({ page }) => {
     await page.goto("/es");
     const archive = page.locator("#projects");
-    await expect(archive.locator("article")).toHaveCount(3);
+    await expect(archive.locator("article")).toHaveCount(4);
     await expect(archive.locator("article h3")).toHaveText([
+        "Plenaris — Software para centros de terapia",
         "GM Social — Gestión de estudios y trabajo de campo",
         "IPERC Antapaccay — Gestión de riesgos y permisos de trabajo",
         "Servicio MFA para plataformas empresariales",
     ]);
     await expect(archive.getByRole("button", { name: "Proyecto siguiente" })).toBeVisible();
     await expect(archive.getByRole("heading", { name: "Orbital Signal" })).toHaveCount(0);
-    await expect(archive.locator(".contribution-summary")).toHaveCount(3);
+    await expect(archive.locator(".contribution-summary")).toHaveCount(4);
     const response = await page.goto("/es/projects/orbital-signal");
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { name: "La arquitectura" })).toBeVisible();
@@ -163,7 +164,7 @@ test("archive order, direct detail and language switch preserve the project", as
     await expect(page.getByRole("heading", { name: "The architecture" })).toBeVisible();
     await page.getByRole("link", { name: "Back to projects" }).first().click();
     await expect(page).toHaveURL(/\/en#projects$/);
-    await expect(archive.locator("article")).toHaveCount(3);
+    await expect(archive.locator("article")).toHaveCount(4);
 });
 
 test("IPERC case preserves verified scope, mobile attribution and simulated gallery context", async ({
@@ -222,6 +223,60 @@ test("IPERC case preserves verified scope, mobile attribution and simulated gall
     await expect(page.locator(".project-features")).toContainText(
         "work at height and lifting operations"
     );
+    await page.getByRole("link", { name: "Back to projects" }).first().click();
+    await expect(page).toHaveURL(/\/en#projects$/);
+});
+
+test("Plenaris case leads the archive with its public site, own authorship and demo captures", async ({
+    page,
+    request,
+}) => {
+    await page.goto("/es#projects");
+    const card = page.locator("#projects article").first();
+    await expect(card.getByRole("heading", { level: 3 })).toHaveText(
+        "Plenaris — Software para centros de terapia"
+    );
+    await expect(card.locator(".contribution-summary")).toContainText("único desarrollador");
+    await expect(card.locator(".contribution-summary")).toContainText("Claude Code y Codex");
+    await card.getByRole("link", { name: "Explorar proyecto", exact: true }).click();
+    await expect(page).toHaveURL(/\/es\/projects\/plenaris$/);
+    await expect(page).toHaveTitle(/Plenaris — Software para centros de terapia/);
+    await expect(page.locator(".project-detail-header .eyebrow")).toHaveText(
+        "05 / SAAS PROPIO · EN PRODUCCIÓN / 2026"
+    );
+    const site = page.locator(".project-external-links a");
+    await expect(site).toHaveCount(1);
+    await expect(site).toHaveText("Visitar proyecto");
+    await expect(site).toHaveAttribute("href", "https://plenaris.pe");
+    await expect(site).toHaveAttribute("target", "_blank");
+    await expect(site).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(page.locator("#case-decisions")).toContainText("seguridad a nivel de fila (RLS)");
+    await expect(page.locator("#case-impact")).toContainText("5 de diciembre de 2026");
+    await expect(page.locator(".project-features h3")).toHaveCount(6);
+    await expect(page.locator(".project-cover figcaption")).toContainText("datos ficticios");
+    await expect(page.locator(".project-gallery-notice")).toContainText("datos ficticios");
+    const images = page.locator(".project-cover img, .project-gallery img");
+    await expect(images).toHaveCount(5);
+    for (const image of await images.all()) {
+        await image.scrollIntoViewIfNeeded();
+        await expect(image).toHaveJSProperty("complete", true);
+        await expect(image).toHaveJSProperty("naturalWidth", 1280);
+    }
+    const originals = page.locator(".project-gallery figcaption .original-image-link");
+    await expect(originals).toHaveCount(4);
+    for (const link of await originals.all()) {
+        const href = await link.getAttribute("href");
+        expect(href).toMatch(/^\/images\/projects\/plenaris\/0[1-4]-[a-z-]+\.webp$/);
+        const response = await request.get(href!);
+        expect(response.status()).toBe(200);
+        expect(response.headers()["content-type"]).toContain("image/webp");
+    }
+    await page.getByRole("link", { name: "Read in English" }).click();
+    await expect(page).toHaveURL(/\/en\/projects\/plenaris$/);
+    await expect(page).toHaveTitle(/Plenaris — Software for therapy centers/);
+    await expect(page.locator(".project-external-links a")).toHaveText("Visit project");
+    await expect(page.locator("#case-participation")).toContainText("only developer");
+    await expect(page.locator(".project-gallery-notice")).toContainText("fictitious data");
     await page.getByRole("link", { name: "Back to projects" }).first().click();
     await expect(page).toHaveURL(/\/en#projects$/);
 });
@@ -453,6 +508,7 @@ for (const locale of ["es", "en"]) {
 test("project detail passes automated accessibility checks", async ({ page }) => {
     for (const slug of [
         "orbital-signal",
+        "plenaris",
         "servicio-mfa",
         "plataforma-encuestas-gm",
         "iperc-antapaccay",
@@ -508,7 +564,7 @@ test("content and project routes remain readable without JavaScript", async ({ b
     await expect(page.locator("#education")).toContainText("Ingeniería de Software");
     await expect(page.locator("#education .education-status")).toHaveText(["En curso", "Egresado"]);
     await expect(page.locator("#education dt")).toHaveText(["Español", "Inglés", "Italiano"]);
-    await expect(page.locator("#projects article")).toHaveCount(3);
+    await expect(page.locator("#projects article")).toHaveCount(4);
     await expect(page.getByRole("heading", { name: "Orbital Signal", exact: true })).toHaveCount(0);
     await page.goto("http://127.0.0.1:3100/es/projects/orbital-signal");
     await expect(page.getByRole("heading", { name: "Orbital Signal", exact: true })).toBeVisible();
@@ -850,7 +906,7 @@ test("project cards open from their summary, empty padding and keyboard with one
             y: summary!.y - card!.y + summary!.height / 2,
         },
     });
-    await expect(page).toHaveURL(/\/es\/projects\/plataforma-encuestas-gm$/);
+    await expect(page).toHaveURL(/\/es\/projects\/plenaris$/);
     await page.goto("/es#projects");
     await page.getByRole("button", { name: /^Mostrar proyecto: Servicio MFA/ }).click();
     await cards
@@ -861,7 +917,7 @@ test("project cards open from their summary, empty padding and keyboard with one
     const action = cards.nth(0).getByRole("link", { name: "Explore project", exact: true });
     await action.focus();
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/\/en\/projects\/plataforma-encuestas-gm$/);
+    await expect(page).toHaveURL(/\/en\/projects\/plenaris$/);
 });
 
 test("greeting repeats writing and erasing while reduced motion keeps the full text static", async ({

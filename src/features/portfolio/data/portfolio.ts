@@ -7,6 +7,7 @@ import type {
 import { gmSocialGallery } from "@/features/portfolio/data/gm-social-gallery";
 import { mfaGallery } from "@/features/portfolio/data/mfa-gallery";
 import { ipercGallery } from "@/features/portfolio/data/iperc-gallery";
+import { plenarisGallery } from "@/features/portfolio/data/plenaris-gallery";
 
 // Publish only the project details explicitly approved by the owner.
 export const projects: Project[] = [
@@ -40,6 +41,122 @@ export const projects: Project[] = [
             en: "Visual identity is a system too: shared tokens, consistent typography and motion that respects accessibility preferences.",
         },
         gallery: [],
+    },
+    {
+        slug: "plenaris",
+        number: "05",
+        title: {
+            es: "Plenaris — Software para centros de terapia",
+            en: "Plenaris — Software for therapy centers",
+        },
+        contributionSummary: {
+            es: "Cofundador y único desarrollador: API, web, despliegue y respaldos, construidos con agentes de IA (Claude Code y Codex).",
+            en: "Co-founder and sole developer: API, web app, deployment and backups, built with AI coding agents (Claude Code and Codex).",
+        },
+        category: "fullstack",
+        year: "2026",
+        context: {
+            es: "SAAS PROPIO · EN PRODUCCIÓN",
+            en: "OWN SAAS · IN PRODUCTION",
+        },
+        cover: plenarisGallery[0],
+        tags: [
+            "Django REST Framework",
+            "PostgreSQL",
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Ant Design",
+            "TanStack Query",
+            "GitHub Actions",
+        ],
+        description: {
+            es: "SaaS multicentro para centros de terapia: pacientes, historias y documentos clínicos con borradores e informes en PDF, agenda con Google Calendar y finanzas. En producción desde diciembre de 2026.",
+            en: "Multi-tenant SaaS for therapy centers: patients, clinical records and documents with drafts and PDF reports, scheduling with Google Calendar and finances. In production since December 2026.",
+        },
+        problem: {
+            es: "En un centro de terapia pequeño, las historias, los documentos, las citas y los cobros suelen quedar repartidos entre carpetas, hojas de cálculo y mensajes. Plenaris nació en el centro que dirige la cofundadora, terapeuta, para reunir ese trabajo en una sola plataforma y ofrecerla después a otros centros sin que compartan su información.",
+            en: "In a small therapy center, clinical records, documents, appointments and payments tend to be scattered across folders, spreadsheets and chat messages. Plenaris started at the center run by the co-founder, a therapist, to bring that work into one platform and later offer it to other centers without them sharing data.",
+        },
+        participation: {
+            es: "Soy cofundador y el único desarrollador del proyecto. Construí la API, la aplicación web, el sitio público, el despliegue y los respaldos. Trabajé con agentes de IA (Claude Code y Codex) a partir de reglas versionadas en AGENTS.md, documentos de arquitectura y verificaciones automáticas que cada cambio debe pasar. La cofundadora es terapeuta y dirige el centro donde se usa la plataforma.",
+            en: "I am the co-founder and the project's only developer. I built the API, the web app, the public site, the deployment and the backups. I worked with AI coding agents (Claude Code and Codex) guided by rules versioned in AGENTS.md, architecture documents and automated checks that every change must pass. The co-founder is a therapist and runs the center where the platform is used.",
+        },
+        architecture: {
+            es: "La API usa Django 5.2, Django REST Framework y JWT sobre PostgreSQL 18 en Neon, y se despliega en Render. La web usa Next.js 16, React 19 y TypeScript estricto, con Ant Design, TanStack Query, Tiptap para el editor y React PDF para los informes, y se despliega en Vercel. La sesión vive en cookies httpOnly: un BFF del servidor añade el token a cada solicitud a la API. Cada centro entra por su propio subdominio, con su marca. GitHub Actions ejecuta la integración continua y un respaldo diario cifrado de la base de datos y los archivos.",
+            en: "The API runs Django 5.2, Django REST Framework and JWT on PostgreSQL 18 in Neon and is deployed on Render. The web app uses Next.js 16, React 19 and strict TypeScript, with Ant Design, TanStack Query, Tiptap for the editor and React PDF for reports, and is deployed on Vercel. The session lives in httpOnly cookies: a server-side BFF adds the token to each API request. Each center has its own subdomain and branding. GitHub Actions runs CI and a daily encrypted backup of the database and files.",
+        },
+        decisions: {
+            es: "El aislamiento entre centros lo garantiza PostgreSQL, no solo el código de la aplicación: seguridad a nivel de fila (RLS) forzada en las tablas de cada centro y claves foráneas compuestas que incluyen su identificador. La API se conecta con un rol que no es superusuario ni puede saltarse esas políticas. El paso de un centro a varios se hizo por fases: los comandos de mantenimiento simulan y deshacen los cambios por defecto, y solo los aplican con una confirmación explícita. Las reglas para los agentes viven en cada repositorio, junto a la documentación, para que cada sesión de trabajo siga los mismos criterios.",
+            en: "Isolation between centers is enforced by PostgreSQL, not only by application code: forced row-level security (RLS) on each center's tables and composite foreign keys that include the center's ID. The API connects with a role that is neither a superuser nor allowed to bypass those policies. The move from one center to many was done in phases: maintenance commands simulate and roll back by default and only apply changes with an explicit confirmation. Agent rules live in each repository next to the documentation, so every working session follows the same criteria.",
+        },
+        impact: {
+            es: "En producción desde el 5 de diciembre de 2026 en el centro de la cofundadora, unas seis semanas después del primer commit. El 15 de diciembre se completó el paso a la versión multicentro y el centro volvió a operar sobre ella. El backend tiene más de mil pruebas con pytest, y la web, pruebas unitarias con Vitest y recorridos de navegador contra un Django real aislado, con datos sintéticos. Por ahora la plataforma la usa un centro; no se publican métricas de uso.",
+            en: "In production since December 5, 2026, at the co-founder's center, about six weeks after the first commit. On December 15 the move to the multi-tenant version was completed and the center resumed work on it. The backend has more than 1,000 pytest tests, and the web app has Vitest unit tests and browser walkthroughs against a real, isolated Django backend with synthetic data. For now one center uses the platform; no usage metrics are published.",
+        },
+        learnings: {
+            es: "Los agentes de IA aceleran el trabajo cuando las reglas, la arquitectura y las pruebas están escritas; el diseño, la revisión y la verificación siguen siendo mi responsabilidad. Con datos clínicos, el aislamiento debe garantizarlo la base de datos, y una migración de producción se ensaya antes con datos sintéticos.",
+            en: "AI agents speed up the work when rules, architecture and tests are written down; design, review and verification remain my responsibility. With clinical data, isolation must be enforced by the database, and a production migration is rehearsed first with synthetic data.",
+        },
+        features: [
+            {
+                title: {
+                    es: "Pacientes e historias clínicas",
+                    en: "Patients and clinical records",
+                },
+                description: {
+                    es: "Registro de pacientes con búsqueda por nombre, DNI o número de historia, filtro por estado e historia clínica de cada paciente.",
+                    en: "Patient registry with search by name, ID or record number, a status filter and each patient's clinical record.",
+                },
+            },
+            {
+                title: {
+                    es: "Documentos clínicos e informes PDF",
+                    en: "Clinical documents and PDF reports",
+                },
+                description: {
+                    es: "Anamnesis y otros documentos clínicos con borradores privados por autor y centro, e informes en PDF con la marca del centro.",
+                    en: "Intake assessments and other clinical documents with private drafts per author and center, and PDF reports with the center's branding.",
+                },
+            },
+            {
+                title: { es: "Agenda y Google Calendar", en: "Scheduling and Google Calendar" },
+                description: {
+                    es: "Calendario mensual y vista del día por terapeuta, con la asistencia y el pago de cada cita, y conexión con Google Calendar por centro.",
+                    en: "Monthly calendar and daily view by therapist, with attendance and payment for each appointment, and a Google Calendar connection per center.",
+                },
+            },
+            {
+                title: { es: "Finanzas del centro", en: "Center finances" },
+                description: {
+                    es: "Cobros, gastos, caja, entregas a terapeutas y porcentajes de reparto calculados a partir de cada atención.",
+                    en: "Collections, expenses, cash, therapist payouts and revenue-split percentages calculated from each session.",
+                },
+            },
+            {
+                title: {
+                    es: "Multicentro con aislamiento en la base de datos",
+                    en: "Multi-tenancy enforced by the database",
+                },
+                description: {
+                    es: "Cada centro tiene su subdominio, su marca y sus datos, separados en PostgreSQL con RLS forzada y claves foráneas compuestas.",
+                    en: "Each center has its own subdomain, branding and data, separated in PostgreSQL with forced RLS and composite foreign keys.",
+                },
+            },
+            {
+                title: { es: "Operación y respaldos", en: "Operations and backups" },
+                description: {
+                    es: "Integración continua en GitHub Actions, despliegue en Render, Vercel y Neon, y respaldo diario cifrado de la base de datos y los archivos fuera de Neon.",
+                    en: "CI on GitHub Actions, deployment on Render, Vercel and Neon, and a daily encrypted backup of the database and files outside Neon.",
+                },
+            },
+        ],
+        galleryNotice: {
+            es: "Capturas del centro de demostración de Plenaris con datos ficticios, las mismas que publica plenaris.pe. No muestran pacientes reales ni el centro en producción.",
+            en: "Screenshots of the Plenaris demo center with fictitious data, the same ones published on plenaris.pe. They show no real patients and not the production center.",
+        },
+        gallery: plenarisGallery,
+        demoUrl: "https://plenaris.pe",
     },
     {
         slug: "servicio-mfa",

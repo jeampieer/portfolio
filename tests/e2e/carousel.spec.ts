@@ -45,10 +45,10 @@ test("floating arrows sit on opposite card edges and stay usable on desktop and 
             expect(right!.x).toBeGreaterThanOrEqual(info.right);
         }
         await next.click();
-        await expect(carousel.locator(".project-carousel-count")).toHaveText("02/ 03");
+        await expect(carousel.locator(".project-carousel-count")).toHaveText("02/ 04");
         await expect(page).toHaveURL(/\/es#projects$/);
         await previous.click();
-        await expect(carousel.locator(".project-carousel-count")).toHaveText("01/ 03");
+        await expect(carousel.locator(".project-carousel-count")).toHaveText("01/ 04");
     }
 });
 
@@ -61,25 +61,28 @@ test("carousel controls preserve focus, boundaries and direct project navigation
     const next = carousel.getByRole("button", { name: "Proyecto siguiente", exact: true });
     const count = carousel.locator(".project-carousel-count");
     await expect(previous).toHaveAttribute("aria-disabled", "true");
-    await expect(count).toHaveText("01/ 03");
+    await expect(count).toHaveText("01/ 04");
     await next.focus();
     await page.keyboard.press("Enter");
-    await expect(count).toHaveText("02/ 03");
+    await expect(count).toHaveText("02/ 04");
     await expect(next).toBeFocused();
     await next.click();
+    await expect(count).toHaveText("03/ 04");
+    await page.keyboard.press("Enter");
+    await expect(count).toHaveText("04/ 04");
     await expect(next).toHaveAttribute("aria-disabled", "true");
     await expect(next).toBeFocused();
     await page.keyboard.press("Enter");
-    await expect(count).toHaveText("03/ 03");
+    await expect(count).toHaveText("04/ 04");
     await expect
         .poll(() =>
             carousel.locator(".project-list").evaluate((track) => {
                 const slides = track.children as HTMLCollectionOf<HTMLElement>;
-                return Math.abs(track.scrollLeft - (slides[2].offsetLeft - slides[0].offsetLeft));
+                return Math.abs(track.scrollLeft - (slides[3].offsetLeft - slides[0].offsetLeft));
             })
         )
         .toBeLessThan(2);
-    await expect(carousel.getByRole("status")).toContainText("Proyecto 3 de 3: Servicio MFA");
+    await expect(carousel.getByRole("status")).toContainText("Proyecto 4 de 4: Servicio MFA");
     const iperc = carousel.getByRole("button", { name: /^Mostrar proyecto: IPERC Antapaccay/ });
     await iperc.click();
     await expect(iperc).toHaveAttribute("aria-disabled", "true");
@@ -97,24 +100,24 @@ test("carousel keyboard navigation and focus reveal offscreen project links", as
     const count = page.locator(".project-carousel-count");
     await track.focus();
     await page.keyboard.press("Alt+ArrowRight");
-    await expect(count).toHaveText("01/ 03");
+    await expect(count).toHaveText("01/ 04");
     await page.keyboard.press("ArrowRight");
-    await expect(count).toHaveText("02/ 03");
+    await expect(count).toHaveText("02/ 04");
     await expect(track).toBeFocused();
     await page.keyboard.press("End");
-    await expect(count).toHaveText("03/ 03");
+    await expect(count).toHaveText("04/ 04");
     await page.keyboard.press("Home");
-    await expect(count).toHaveText("01/ 03");
+    await expect(count).toHaveText("01/ 04");
     await page.keyboard.press("Tab");
     await expect(track.locator("article").nth(0).getByRole("link")).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(track.locator("article").nth(1).getByRole("link")).toBeFocused();
-    await expect(count).toHaveText("02/ 03");
+    await expect(count).toHaveText("02/ 04");
     const bounds = await track.locator("article").nth(1).boundingBox();
     expect(bounds!.x).toBeGreaterThanOrEqual(0);
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(1440);
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/\/en\/projects\/iperc-antapaccay$/);
+    await expect(page).toHaveURL(/\/en\/projects\/plataforma-encuestas-gm$/);
 });
 
 test("native touch swipe updates the active project and survives resizing", async ({ browser }) => {
@@ -143,9 +146,9 @@ test("native touch swipe updates the active project and survives resizing", asyn
         await page.waitForTimeout(35);
     }
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-    await expect(page.locator(".project-carousel-count")).toHaveText("02/ 03");
+    await expect(page.locator(".project-carousel-count")).toHaveText("02/ 04");
     await page.setViewportSize({ width: 1024, height: 900 });
-    await expect(page.locator(".project-carousel-count")).toHaveText("02/ 03");
+    await expect(page.locator(".project-carousel-count")).toHaveText("02/ 04");
     await expect
         .poll(async () => {
             const card = await track.locator("article").nth(1).boundingBox();
@@ -161,7 +164,7 @@ test("carousel remains readable and keyboard navigable without JavaScript", asyn
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:3100/es#projects");
     const track = page.locator(".project-list");
-    await expect(track.locator("article")).toHaveCount(3);
+    await expect(track.locator("article")).toHaveCount(4);
     await expect(page.locator(".project-carousel-controls")).toBeHidden();
     await expect(page.locator(".project-carousel-pagination")).toBeHidden();
     await track.focus();
@@ -170,7 +173,7 @@ test("carousel remains readable and keyboard navigable without JavaScript", asyn
     await page.keyboard.press("Tab");
     await expect(track.locator("article").nth(1).getByRole("link")).toBeFocused();
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/\/es\/projects\/iperc-antapaccay$/);
+    await expect(page).toHaveURL(/\/es\/projects\/plataforma-encuestas-gm$/);
     await context.close();
 });
 

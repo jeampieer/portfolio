@@ -25,6 +25,7 @@ for (const width of [360, 390, 768, 1024, 1280, 1440]) {
                 for (const view of [
                     "",
                     "/projects/orbital-signal",
+                    "/projects/plenaris",
                     "/projects/servicio-mfa",
                     "/projects/plataforma-encuestas-gm",
                     "/projects/iperc-antapaccay",

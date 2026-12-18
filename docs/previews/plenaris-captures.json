@@ -1,0 +1,56 @@
+{
+    "reviewDateLima": "2026-12-17",
+    "captureDateLima": "2026-12-16",
+    "classification": "demo_center_fictitious_data",
+    "alreadyPublishedOn": "https://plenaris.pe",
+    "coverFile": "01-agenda.webp",
+    "copiedByteForByte": true,
+    "capture": {
+        "tool": "Playwright",
+        "viewport": {
+            "width": 1280,
+            "height": 800
+        },
+        "deviceScaleFactor": 2,
+        "output": "WebP 1280px wide, quality 82"
+    },
+    "totalBytes": 201148,
+    "images": [
+        {
+            "file": "01-agenda.webp",
+            "sourceFile": "plenaris-site/public/images/screens/agenda.webp",
+            "width": 1280,
+            "height": 800,
+            "bytes": 54594,
+            "sha256": "4d0898ac26f22fb447d0ad44b9954287c3df78f43c8da77ab0356361cf2865ce",
+            "format": "webp"
+        },
+        {
+            "file": "02-pacientes.webp",
+            "sourceFile": "plenaris-site/public/images/screens/pacientes.webp",
+            "width": 1280,
+            "height": 800,
+            "bytes": 42160,
+            "sha256": "92ef68657d016dee0904c7b0a7025e2a17c906874f7a470411e182a484966c64",
+            "format": "webp"
+        },
+        {
+            "file": "03-documento-pdf.webp",
+            "sourceFile": "plenaris-site/public/images/screens/documento.webp",
+            "width": 1280,
+            "height": 1077,
+            "bytes": 44900,
+            "sha256": "1b5c79d32fe29cf228a3b50ead975b7ec3200d2e20863ef81e247470bd0b4ca1",
+            "format": "webp"
+        },
+        {
+            "file": "04-finanzas.webp",
+            "sourceFile": "plenaris-site/public/images/screens/finanzas.webp",
+            "width": 1280,
+            "height": 800,
+            "bytes": 59494,
+            "sha256": "7d151f5b7a2c0e3ee2a065aa00a83f4eda871e7a49e64c645ba410a6418ebd02",
+            "format": "webp"
+        }
+    ]
+}
