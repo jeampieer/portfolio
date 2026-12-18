@@ -354,3 +354,11 @@ Se añadió `plenaris`, el SaaS para centros de terapia que el propietario cofun
 Revisión visual del build de producción a **1440px ES oscuro** (card del archivo, cabecera del detalle y galería) y **390px EN claro** (card y detalle tras navegar desde el archivo). Sin overflow horizontal ni errores de consola. En escritorio, la captura del PDF es más alta que las demás y la segunda fila de la galería queda con alturas distintas, como permite `align-items: start`. No se guardaron capturas de revisión.
 
 Límites: Chromium, sin Safari/Firefox ni dispositivos físicos. Los hechos de Plenaris salen de la lectura de sus repositorios y del sitio público; no se ejecutaron sus suites ni se consultó producción. Axe no certifica conformidad WCAG completa. Tras `verify` solo se añadió este registro, con formato comprobado por separado. El servidor temporal de producción se detuvo. Cierre con commit local, sin push ni despliegue.
+
+### Publicación del caso Plenaris (2026-12-17)
+
+A pedido del propietario se hizo push de `55eb6ef` a `origin/main`. Antes del push se reemplazaron en `docs/plenaris-verification.md` los nombres internos de la política RLS y del rol de base de datos de Plenaris por descripciones genéricas, y el commit local se rehízo. Vercel construyó el despliegue de producción en unos 38 s (estado READY, región iad1), con alias https://portfolio-jeampieer.vercel.app.
+
+En producción respondieron **HTTP 200** `/es`, `/en`, `/es/projects/plenaris` y `/en/projects/plenaris`, y las cuatro capturas con `image/webp` y los mismos tamaños en bytes del manifiesto. El detalle tiene el título esperado y el enlace a https://plenaris.pe con `target="_blank"` y `rel="noopener noreferrer"`. El inicio publicado muestra Plenaris como primera card de 04.
+
+Límites: `SITE_URL` sigue sin definirse en Vercel, así que producción conserva `noindex, nofollow`, `Disallow: /` y sitemap vacío, sin Open Graph. No se repitieron los E2E contra producción; la revisión fue por HTTP y una captura del inicio.

@@ -18,7 +18,7 @@ Sin `SITE_URL`, la aplicación omite canonical/alternates públicos y Open Graph
 
 ## Hosting
 
-Usar un hosting compatible con Next.js 16 y Node 24, con comando de build `npm run build`. No hay proveedor, remoto Git, dominio o despliegue creado en esta entrega. Para un servidor propio detrás de un proxy, decidir expresamente la interfaz de escucha y TLS: el script local se restringe a loopback.
+El sitio se publica en Vercel (proyecto `portfolio`), conectado al repositorio `jeampieer/portfolio` de GitHub: cada push a `main` genera un despliegue de producción con `npm run build`. El dominio de producción es https://portfolio-jeampieer.vercel.app; no hay dominio propio. `SITE_URL` no está definida en Vercel, así que producción emite `noindex, nofollow`, bloquea crawlers y omite Open Graph, como se describe arriba. Para otro hosting, usar uno compatible con Next.js 16 y Node 24. Para un servidor propio detrás de un proxy, decidir expresamente la interfaz de escucha y TLS: el script local se restringe a loopback.
 
 El proyecto no configura `output: export`: redirects y cabeceras los sirve Next. Si se requiere alojamiento puramente estático, preparar una adaptación específica de redirects/404/headers e imágenes y volver a verificar.
 
