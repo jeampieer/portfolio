@@ -362,3 +362,11 @@ A pedido del propietario se hizo push de `55eb6ef` a `origin/main`. Antes del pu
 En producción respondieron **HTTP 200** `/es`, `/en`, `/es/projects/plenaris` y `/en/projects/plenaris`, y las cuatro capturas con `image/webp` y los mismos tamaños en bytes del manifiesto. El detalle tiene el título esperado y el enlace a https://plenaris.pe con `target="_blank"` y `rel="noopener noreferrer"`. El inicio publicado muestra Plenaris como primera card de 04.
 
 Límites: `SITE_URL` sigue sin definirse en Vercel, así que producción conserva `noindex, nofollow`, `Disallow: /` y sitemap vacío, sin Open Graph. No se repitieron los E2E contra producción; la revisión fue por HTTP y una captura del inicio.
+
+### Indexación en producción (2026-12-17)
+
+A pedido del propietario se definió `SITE_URL=https://portfolio-jeampieer.vercel.app` en Vercel, solo para producción. Antes se construyó en local con esa variable: build correcto, `robots.txt` con `Allow: /` y el sitemap, sitemap con 12 rutas, y canonical, hreflang ES/EN/x-default y Open Graph en el inicio y en Plenaris. Después se lanzó un despliegue de producción nuevo de `380757a` (READY en unos 33 s).
+
+En producción, `robots.txt` permite el rastreo y apunta al sitemap, el sitemap lista 12 URL, y `/es`, `/en`, `/es/projects/plenaris` y `/en/projects/plenaris` emiten `index, follow` con canonical, `og:title` y `og:url` del dominio de producción.
+
+Límites: Open Graph es solo de texto, sin imagen. El sitemap incluye Orbital Signal, que sigue oculto del archivo pero mantiene su ruta, como está documentado. No se solicitó indexación a buscadores ni se probó la vista previa en LinkedIn. El alias `portfolio-jeampieers-projects.vercel.app`, que figura como homepage del repositorio en GitHub, redirige al inicio de sesión de Vercel; no se cambió.
